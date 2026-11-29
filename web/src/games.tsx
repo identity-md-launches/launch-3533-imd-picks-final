@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ARCHIVE_URL, MAX_GAMES, PAID_RESEARCH_OPEN } from "./config";
+import { ARCHIVE_URL, MAX_GAMES } from "./config";
+import { paidOpen } from "./live";
 import { TIERS, countdownParts, leadFor, recheck, recheckAgainstFeed, type LatencyStats } from "./engine/deadline";
 import { LOCALES, getLang, useT } from "./i18n";
 import { formScore, lineLabels, summaryOf, type Summary } from "./insight";
@@ -473,7 +474,7 @@ export function Slip({ onCheckout }: { onCheckout: () => void }) {
       <p className="fine">{t("plus Ethereum gas")}</p>
       {gone.length > 0 && <p className="note err" role="status">{t("{n} events passed their research deadline and will be left out: {x}", { n: gone.length, x: gone.map((g) => g.label).join(", ") })}</p>}
       {ok.length > 0 && <p className="fine">{t("Estimated delivery about {m} min after payment", { m: leadFor(ok.length, getLatency()).estimatedDeliveryMin })}</p>}
-      <button className="btn primary block" disabled={ok.length === 0} onClick={onCheckout}>{ok.length ? (!PAID_RESEARCH_OPEN ? t("Preview checkout") : ok.length === 1 ? t("Research 1 event for {p} IMD", { p: priceText(1) }) : t("Research {n} events for {p} IMD", { n: ok.length, p: priceText(ok.length) })) : t("Add an event to continue")}</button>
+      <button className="btn primary block" disabled={ok.length === 0} onClick={onCheckout}>{ok.length ? (!paidOpen() ? t("Preview checkout") : ok.length === 1 ? t("Research 1 event for {p} IMD", { p: priceText(1) }) : t("Research {n} events for {p} IMD", { n: ok.length, p: priceText(ok.length) })) : t("Add an event to continue")}</button>
       {s.length > 0 && (
         <form className="save-row" onSubmit={(e) => { e.preventDefault(); saveSelection(name.trim()); setName(""); setSavedMsg(t("Saved to My Research.")); }}>
           <label className="sr" htmlFor="save-name">{t("Name this selection")}</label>

@@ -1,0 +1,17 @@
+{
+  "_note": "Deterministic CREATE2 deployment of contracts/src/ImdPicksCheckout.sol through Arachnid's deterministic deployment proxy on Ethereum Mainnet. Anyone can send it; the contract has no owner, so who sends it does not matter. Regenerate with contracts/checkout.sh.",
+  "chainId": 1,
+  "address": "0x7Ab255626b971f65CFFa1778400653B48140AeF1",
+  "salt": "0x696d642d7069636b732e636865636b6f75742e76313400000000000000000000",
+  "proxy": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "initCodeHash": "0xba04d61157947b71f5ba2fd3aba93d8b6e066bbe9b2ec1577b950f512365f02d",
+  "runtimeHash": "0xd2ff462141f842ca7002440055064ef4bfd39467dd731e35315effba67ea1969",
+  "runtimeBytes": 5939,
+  "compiler": {
+    "solc": "0.8.28",
+    "evmVersion": "cancun",
+    "optimizer": true,
+    "optimizerRuns": 200,
+    "bytecodeHash": "none"
+  }
+}

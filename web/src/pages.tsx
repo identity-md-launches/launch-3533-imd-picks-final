@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { backtestLine, runBacktest, type Backtest, type Snapshot } from "./backtest";
 import { formatUnits, verifyMessage, type Address, type Hash, type Hex } from "viem";
-import { BURN, DEPLOYMENT, DEVELOPER, ESCROW, ESCROW_FROM_BLOCK, IMD, INTAKE, OPERATORS, PAID_RESEARCH_OPEN, TOKENS, WALLET_2, confirmedWei, legsFor, erc20Abi, errText, etherscan, publicClient, short } from "./config";
+import { BURN, DEPLOYMENT, DEVELOPER, ESCROW, ESCROW_FROM_BLOCK, IMD, INTAKE, OPERATORS, TOKENS, WALLET_2, confirmedWei, legsFor, erc20Abi, errText, etherscan, publicClient, short } from "./config";
 import { dateFmt, deleteSaved, loadSaved, pct, stampFmt, useSaved, useSlip, timeFmt } from "./games";
 import { anySent, fullyPaid, hasOpenHash, okField, ordersOf, reconcileOrder, saveOrder, txField, type Order } from "./orders";
 import { Bars, Calibration, Compare, Line } from "./charts";
@@ -14,6 +14,8 @@ import { enableNotifications, markSeen, notifyOnce, notifyState } from "./prefs"
 import { useSchedule, tooSoon } from "./games";
 import { useRef } from "react";
 import { setQuestion } from "./prefs";
+import { ActivationCard, useCheckoutOrderIds } from "./atomic";
+import { paidOpen } from "./live";
 import { DeploymentCard, EscrowAttemptStatus, EscrowLedger, EscrowOrders, useEscrowOrders } from "./escrow";
 import { netPaid } from "./engine/sdk";
 import * as sdk from "./engine/sdk";
@@ -816,7 +818,7 @@ export function Admin() {
       <button className="btn primary" disabled={busy || !client} onClick={signIn}>{t(busy ? "Confirm in your wallet…" : "Sign in to open accounting")}</button>
       {err && <p className="note err" role="alert">{err}</p>}</div>;
   }
-  return <><DeploymentCard /><Economy /><EscrowLedger /></>;
+  return <><ActivationCard /><DeploymentCard /><Economy /><EscrowLedger /></>;
 }
 function Economy() {
   const d = useAsync(async () => {
@@ -895,12 +897,14 @@ export function Dashboard() {
   // request ids are matched here alongside the requests this wallet paid directly.
   const esc = useEscrowOrders(address as Address | undefined);
   const all = useAsync(async () => (address ? scanAnalyses() : []), [address]);
-  const mineIds = new Set((esc.data ?? []).map((c) => c.order.requestId.toLowerCase()));
+  // V14: checkout-contract orders name the checkout as the Intake payer; their ids come from the contract's storage.
+  const atomic = useCheckoutOrderIds(address as Address | undefined);
+  const mineIds = new Set([...(esc.data ?? []).map((c) => c.order.requestId.toLowerCase()), ...atomic.ids.map((x) => x.toLowerCase())]);
   const chain = { ...all, data: all.data?.filter((a) => (address && a.payer.toLowerCase() === address.toLowerCase()) || mineIds.has(a.requestId.toLowerCase())) };
   const [tick, setTick] = useState(0);
   // Each read continues from the last block read, so a job completed since then appears without rereading the archive.
   useEffect(() => { const i = setInterval(() => setTick((x) => x + 1), 120_000); return () => clearInterval(i); }, []);
-  useEffect(() => { if (tick) { chain.retry(); esc.reload(); } }, [tick]); // eslint-disable-line
+  useEffect(() => { if (tick) { chain.retry(); esc.reload(); atomic.reload(); } }, [tick]); // eslint-disable-line
   useEffect(() => { chain.data?.forEach((a) => a.outcome && notifyOnce(a.requestId, tr("IMD PICKS report ready"), `${tr(a.games === 1 ? "1 event" : "{n} events", { n: a.games })}: ${tr(a.outcome.status === 0 ? "Report delivered" : STATUS[a.outcome.status])}`)); }, [all.data, esc.data]); // eslint-disable-line
   const saved = useSaved();
   const slip = useSlip();
@@ -1022,7 +1026,7 @@ function Tutorial() {
     { k: "Add some ETH", done: (ethBalance ?? 0n) > 0n, body: "Buy ETH on an exchange and send it to your address on Ethereum Mainnet. ETH pays network gas, usually a few dollars per transaction." },
     { k: "Get IMD", done: (balance ?? 0n) >= 10n ** 18n, body: "Open Swap, choose ETH to IMD, check the minimum received and confirm. 1 IMD buys an analysis of up to 4 events, 1.5 IMD up to 9, 2 IMD up to 14.", act: ["Open Swap", "#/swap"] },
     { k: "Select events", done: slip.length > 0, body: "On Sports, add 1 to 14 events from any sports. Each event shows when its research closes.", act: ["Browse sports", "#/sports"] },
-    PAID_RESEARCH_OPEN ? { k: "Request research", done: paid, body: "Open your selection, press Research and confirm each wallet prompt. Your report appears under My Research.", act: ["My Picks", "#/picks"] }
+    paidOpen() ? { k: "Request research", done: paid, body: "Open your selection, press Research and confirm each wallet prompt. Your report appears under My Research.", act: ["My Picks", "#/picks"] }
       : { k: "Request research", done: paid, body: "Paid research is paused. You can browse events and save selections.", act: ["My Picks", "#/picks"] },
   ];
   const cur = steps.findIndex((s) => !s.done);

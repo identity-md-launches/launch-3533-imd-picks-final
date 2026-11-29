@@ -1,0 +1,25 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 523.33ms
+Compiler run successful!
+
+Ran 17 tests for test/ImdPicksCheckout.t.sol:ImdPicksCheckoutTest
+[PASS] testFuzz_splitConserves(uint8,uint8) (runs: 1000, μ: 586126, ~: 586150)
+[PASS] test_buyEveryCountPaysExactSplitAndCreatesJob() (gas: 7423378)
+[PASS] test_deliveryIsReadableAndChangesNothingHere() (gas: 658268)
+[PASS] test_duplicateClientOrderIdRevertsAndChargesNothing() (gas: 929292)
+[PASS] test_failedBurnOrRewardRevertsEverything() (gas: 851450)
+[PASS] test_feeOnTransferTokenRejected() (gas: 137642)
+[PASS] test_fork_deterministicDeployment() (gas: 1384133)
+[PASS] test_fork_realIntakeJobAndSplit() (gas: 755091)
+[PASS] test_inputChecksRevert() (gas: 1022895)
+[PASS] test_intakeFailureRevertsEverything() (gas: 210911)
+[PASS] test_intakePriceChangeRevertsAndChargesNothing() (gas: 149080)
+[PASS] test_missingAllowanceOrBalanceReverts() (gas: 209618)
+[PASS] test_noEtherNoOwnerSurface() (gas: 77150)
+[PASS] test_priceOutOfRangeReverts() (gas: 18370)
+[PASS] test_priceTiers() (gas: 191194)
+[PASS] test_reentrancyBlocked() (gas: 807629)
+[PASS] test_strayIMDDoesNotBreakOrMove() (gas: 593170)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 1.97s (2.89s CPU time)
+
+Ran 1 test suite in 1.97s (1.97s CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)

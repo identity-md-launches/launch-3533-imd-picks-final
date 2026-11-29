@@ -1,11 +1,12 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
-import { ESCROW, IMD, PAID_RESEARCH_OPEN, etherscan, short } from "./config";
+import { IMD, etherscan, short } from "./config";
+import { paidOpen, useCheckoutLive } from "./live";
+import { AtomicCheckout } from "./atomic";
 import { LANGS, setLang, useLang, useT, type Lang } from "./i18n";
 import { GameCard, GamesList, Matchup, Slip, SPORTS, liveSlip, noVig, pct, timeFmt, toggle, tooSoon, useSchedule, useSlip } from "./games";
 import { priceText } from "./tiers";
-import { EscrowCheckout, EscrowPreview } from "./escrow";
 import { Swap } from "./swap";
 import { Admin, Dashboard, HomePerformance, How, MyResearch, ReadFailed, Record, ResearchIndex, ResearchView, shareHash } from "./pages";
 import { scanAnalyses, type Analysis } from "./swarm";
@@ -65,8 +66,8 @@ function Home({ onCheckout }: { onCheckout: () => void }) {
           <h1 id="hero-h">{t("Beyond the Odds.")}</h1>
           <p className="hero-line">{t("You select the games. The Swarm does the thinking.")}</p>
           <p className="lede">{t("Pick 1 to 14 events. From 1 IMD, AI agents form their own probabilities and test them against the bookmaker's.")}</p>
-          <div className="cta"><a className="btn primary" href="#/sports">{t("Select events")}</a>{slip.length > 0 && <button className="btn ghost" onClick={onCheckout}>{PAID_RESEARCH_OPEN ? t("Research {n} for {p} IMD", { n: liveSlip(slip).length, p: priceText(liveSlip(slip).length) }) : t("Preview checkout")}</button>}</div>
-          {!PAID_RESEARCH_OPEN && <p className="fine pause-note" role="status">{t("Paid research is paused. You can browse events and save selections.")}</p>}
+          <div className="cta"><a className="btn primary" href="#/sports">{t("Select events")}</a>{slip.length > 0 && <button className="btn ghost" onClick={onCheckout}>{paidOpen() ? t("Research {n} for {p} IMD", { n: liveSlip(slip).length, p: priceText(liveSlip(slip).length) }) : t("Preview checkout")}</button>}</div>
+          {!paidOpen() && <p className="fine pause-note" role="status">{t("Paid research is paused. You can browse events and save selections.")}</p>}
         </div>
         {/* V9: Next Up sits beside the hero on desktop again (a later 320px rule had collapsed the hero to one column). */}
         <aside className="hero-side" aria-labelledby="nu-h">
@@ -151,6 +152,7 @@ function Picks({ onCheckout }: { onCheckout: () => void }) {
 }
 
 function App() {
+  useCheckoutLive();
   const t = useT();
   const lang = useLang();
   const hash = useHash();
@@ -193,15 +195,15 @@ function App() {
         <div className="dock" role="region" aria-label={t("Selection")}>
           {page === "#/picks" ? <button className="dock-l linkish plain" onClick={() => document.getElementById("picks-panel")?.scrollIntoView({ behavior: "smooth", block: "start" })}>{t("{n} selected · save", { n: slip.length })}</button>
             : <a href="#/picks" className="dock-l">{t("{n} selected · review", { n: slip.length })}</a>}
-          <button className="btn primary small" onClick={checkout} disabled={!liveSlip(slip).length}>{PAID_RESEARCH_OPEN ? t("Research for {p} IMD", { p: priceText(liveSlip(slip).length) }) : t("Preview checkout")}</button>
+          <button className="btn primary small" onClick={checkout} disabled={!liveSlip(slip).length}>{paidOpen() ? t("Research for {p} IMD", { p: priceText(liveSlip(slip).length) }) : t("Preview checkout")}</button>
         </div>
       )}
       <footer className="foot wrap">
         <div className="foot-brand"><Brand /><p className="fine">{t("Research, not betting advice. No profit is guaranteed. 18+ or the legal age where you live. Help: 1-800-GAMBLER.")}</p></div>
         <p className="fine">{t("1 IMD for 1–4 events, 1.5 IMD for 5–9, 2 IMD for 10–14, plus gas.")} {t("Paid in the IMD token {token} on Ethereum Mainnet. Every payment is public on Etherscan.", { token: short(IMD) })} <a href={etherscan("token", IMD)} target="_blank" rel="noreferrer">Etherscan</a> · <a href="#/how">{t("Payment terms and disclosures")}</a></p>
       </footer>
-      {/* V9: the legacy four-transfer checkout cannot charge tier prices atomically, so new orders only ever go through the escrow. */}
-      {pay && (ESCROW ? <EscrowCheckout onClose={() => setPay(false)} /> : <EscrowPreview onClose={() => setPay(false)} />)}
+      {/* V14: every new order goes through the atomic checkout contract (one transaction: Swarm job, burn, rewards). */}
+      {pay && <AtomicCheckout onClose={() => setPay(false)} />}
     </>
   );
 }

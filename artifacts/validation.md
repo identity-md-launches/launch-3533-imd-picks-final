@@ -1,3 +1,44 @@
+# Validation record: V14 atomic checkout (2026-11-29, this round)
+
+Results as run; logs are in `docs/validation/*-v14.txt`. "Simulated" means a local model or a local Mainnet fork.
+Nothing was signed or broadcast on Mainnet.
+
+| Check | Result |
+|---|---|
+| `bash contracts/checkout.sh` with `FORK_URL` | 17/17: 15 unit/fuzz tests against a line-for-line model of the verified Intake, plus 2 Mainnet-fork tests (real Intake job completed by the real writer; deployment at the predicted CREATE2 address) |
+| `node --test tests/checkout.test.mjs` with `ANVIL_URL` (anvil Mainnet fork) | 7/7. The SDK deploys, quotes, approves exactly, buys (Swarm +0.5, burn +0.75, developers +0.375 each for 14 events), is refused a second charge, reads the writer's `Completed` log and recovers the order from storage |
+| `npm run build`, `tsc --noEmit` (site, Worker, server) | ok / clean |
+| `node scripts/i18n-check.mjs` | PASS, 651 strings × 9 languages (new catalogue `web/src/i18n-ui/v18.ts`) |
+| Full web suite | 107 passed, 0 failed, 1 skipped (the anvil end-to-end test without `ANVIL_URL`) |
+| Design probe `taste.mjs --out test/scratch/taste` | **16/16** at 320, 390 and 1440 (`artifacts/taste-results.txt`). The Playwright module was in `$TMPDIR`, and the Chromium 1248 libraries were extracted from Ubuntu .debs into `$TMPDIR`. The 390 screenshot was opened: the logo, language, Connect, the nav, "Beyond the Odds.", the slogan, the one-line description and **Select events** are on the first screen |
+| Browser walk (Playwright on `dist/`) | `#/`, `#/sports`, `#/picks`, `#/mine`, `#/record`, `#/swap`, `#/how`, `#/admin` at 390 and 1440: `scrollWidth` equals the viewport width, and there are no page errors |
+
+Not performed: a live Mainnet purchase (the contract is not deployed). The open checkout sheet was not clicked through in a
+browser: ESPN was unreachable in the sandbox browser, so no event could be added, and the operator-gated `#/admin` card needs
+a wallet signature. The sheet's logic was covered by typecheck and by the SDK fork test, which uses the same functions.
+No screen reader, physical device or native-speaker review was used.
+
+## Better Interface review (six domains) of the V14 checkout
+
+Coverage: the guide's contents, the `better-interface` workflow and the core principles of all six domains were applied
+to `web/src/atomic.tsx` (AtomicCheckout, JobProgress, ActivationCard) while building. The rendered checks are the probe and
+the walk above.
+
+| Domain | Finding (file:line) | Fix / state |
+|---|---|---|
+| Accessibility | The checkout states (not deployed, code mismatch, Intake price changed) must be announced — web/src/atomic.tsx:107-110 | `role="alert"` for blocking states, `role="status"` for checking; the dialog keeps `role="dialog"`, `aria-modal` and `aria-labelledby` (web/src/atomic.tsx:105) and the shared focus trap (`useDialog`) |
+| Accessibility | Job progress updates every 20 s — web/src/atomic.tsx:39 | One `role="status"` region. It is not `alert`, so polling does not interrupt |
+| Layout | Long selections push the pay button down at 390 | Reuses `.sel-list` (scrolls inside, max 12rem) and `.facts`; the probe found no overflow |
+| Writing | Each blocked state says what happened and that nothing was charged. The pay button names its outcome ("Pay 2 IMD and start the Swarm") | The split and the no-refund terms are two plain sentences before payment — web/src/atomic.tsx:131-132 |
+| Writing | Finding: the home pause note and the CTA labels were tied to the old build flag `PAID_RESEARCH_OPEN`, which can never be true without the Worker — web/src/main.tsx:69-70, web/src/games.tsx:477 | Now driven by the live on-chain check (`paidOpen()`, web/src/live.ts), so the labels change when the contract appears |
+| Typography / colours | No new sizes, families or colours | Existing `.note`, `.err`, `.fine`, `.btn`, `.num` tokens |
+| UI | One primary action at a time (connect → switch → approve exact → pay), disabled until every check holds — web/src/atomic.tsx:126-127 | A paid selection shows its job and report link instead of a pay button (no double charge) |
+
+Remaining limitations: the translations are the worker's own. The admin activation card is English only, like the other
+operator cards.
+
+---
+
 # Validation record: V11 revision (2026-11-29, this round)
 
 | Check | Command (from `web/` unless noted) | Result |

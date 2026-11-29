@@ -1,0 +1,137 @@
+/**
+ * Strings added by the V14 atomic checkout (web/src/atomic.tsx, web/src/engine/checkout.ts). One English key list and
+ * one row per language, aligned by index. The worker's own translations, not reviewed by native speakers. "IMD",
+ * "Swarm", "Intake" and {placeholders} are unchanged.
+ */
+export const V18_KEYS = [
+  "Swarm job {id} submitted. The report appears here and under My Research when the Swarm delivers it.",
+  "The Swarm is researching…",
+  "The checkout contract is not on Ethereum yet, so nothing can be charged. Your selection stays saved in this browser.",
+  "The contract at the checkout address is not the published IMD PICKS checkout, so payment is closed.",
+  "The Intake no longer sells this job for 0.5 IMD, so payment is closed. Nothing was charged.",
+  "Checking the checkout contract…",
+  "One transaction pays {p} IMD: 0.5 IMD buys the Swarm job, {b} IMD is burned and {d} IMD goes to each developer wallet. If any part fails, the whole transaction reverts and nothing is charged.",
+  "Payment is final. There is no refund if the Swarm refuses the job or does not deliver. The same selection cannot be charged twice from this wallet.",
+  "The approval failed on Ethereum. Nothing was charged.",
+  "The payment transaction reverted, so nothing was charged.",
+  "The payment confirmed but its Swarm job id could not be read. Open My Research to recover it.",
+] as const;
+const FR = [
+  "Tâche Swarm {id} envoyée. Le rapport apparaît ici et dans Mes analyses quand le Swarm le livre.",
+  "Le Swarm analyse…",
+  "Le contrat de paiement n'est pas encore sur Ethereum : rien ne peut être débité. Votre sélection reste enregistrée dans ce navigateur.",
+  "Le contrat à l'adresse de paiement n'est pas le contrat IMD PICKS publié : le paiement est fermé.",
+  "L'Intake ne vend plus cette tâche 0,5 IMD : le paiement est fermé. Rien n'a été débité.",
+  "Vérification du contrat de paiement…",
+  "Une seule transaction paie {p} IMD : 0,5 IMD achète la tâche Swarm, {b} IMD est brûlé et {d} IMD va à chaque portefeuille développeur. Si une partie échoue, toute la transaction est annulée et rien n'est débité.",
+  "Le paiement est définitif. Aucun remboursement si le Swarm refuse la tâche ou ne livre pas. La même sélection ne peut pas être débitée deux fois depuis ce portefeuille.",
+  "L'autorisation a échoué sur Ethereum. Rien n'a été débité.",
+  "La transaction de paiement a été annulée : rien n'a été débité.",
+  "Le paiement est confirmé, mais l'identifiant de la tâche Swarm n'a pas pu être lu. Ouvrez Mes analyses pour le récupérer.",
+];
+const ES = [
+  "Tarea del Swarm {id} enviada. El informe aparece aquí y en Mis análisis cuando el Swarm lo entregue.",
+  "El Swarm está investigando…",
+  "El contrato de pago aún no está en Ethereum, así que no se puede cobrar nada. Tu selección sigue guardada en este navegador.",
+  "El contrato en la dirección de pago no es el contrato publicado de IMD PICKS, así que el pago está cerrado.",
+  "El Intake ya no vende esta tarea por 0,5 IMD, así que el pago está cerrado. No se cobró nada.",
+  "Comprobando el contrato de pago…",
+  "Una sola transacción paga {p} IMD: 0,5 IMD compra la tarea del Swarm, se queman {b} IMD y {d} IMD van a cada billetera de desarrollador. Si alguna parte falla, toda la transacción se revierte y no se cobra nada.",
+  "El pago es definitivo. No hay reembolso si el Swarm rechaza la tarea o no entrega. La misma selección no se puede cobrar dos veces desde esta billetera.",
+  "La aprobación falló en Ethereum. No se cobró nada.",
+  "La transacción de pago se revirtió, así que no se cobró nada.",
+  "El pago se confirmó, pero no se pudo leer el id de la tarea del Swarm. Abre Mis análisis para recuperarlo.",
+];
+const PT = [
+  "Tarefa do Swarm {id} enviada. O relatório aparece aqui e em Minhas análises quando o Swarm o entregar.",
+  "O Swarm está pesquisando…",
+  "O contrato de pagamento ainda não está na Ethereum, então nada pode ser cobrado. Sua seleção continua salva neste navegador.",
+  "O contrato no endereço de pagamento não é o contrato publicado do IMD PICKS, então o pagamento está fechado.",
+  "O Intake não vende mais esta tarefa por 0,5 IMD, então o pagamento está fechado. Nada foi cobrado.",
+  "Verificando o contrato de pagamento…",
+  "Uma única transação paga {p} IMD: 0,5 IMD compra a tarefa do Swarm, {b} IMD são queimados e {d} IMD vão para cada carteira de desenvolvedor. Se qualquer parte falhar, a transação inteira é revertida e nada é cobrado.",
+  "O pagamento é definitivo. Não há reembolso se o Swarm recusar a tarefa ou não entregar. A mesma seleção não pode ser cobrada duas vezes nesta carteira.",
+  "A aprovação falhou na Ethereum. Nada foi cobrado.",
+  "A transação de pagamento foi revertida, então nada foi cobrado.",
+  "O pagamento foi confirmado, mas o id da tarefa do Swarm não pôde ser lido. Abra Minhas análises para recuperá-lo.",
+];
+const IT = [
+  "Attività Swarm {id} inviata. Il report compare qui e in Le mie analisi quando lo Swarm lo consegna.",
+  "Lo Swarm sta analizzando…",
+  "Il contratto di pagamento non è ancora su Ethereum, quindi non può essere addebitato nulla. La tua selezione resta salvata in questo browser.",
+  "Il contratto all'indirizzo di pagamento non è il contratto IMD PICKS pubblicato, quindi il pagamento è chiuso.",
+  "L'Intake non vende più questa attività a 0,5 IMD, quindi il pagamento è chiuso. Non è stato addebitato nulla.",
+  "Verifica del contratto di pagamento…",
+  "Una sola transazione paga {p} IMD: 0,5 IMD acquista l'attività Swarm, {b} IMD vengono bruciati e {d} IMD vanno a ciascun wallet sviluppatore. Se una parte fallisce, l'intera transazione viene annullata e non si addebita nulla.",
+  "Il pagamento è definitivo. Nessun rimborso se lo Swarm rifiuta l'attività o non consegna. La stessa selezione non può essere addebitata due volte da questo wallet.",
+  "L'approvazione è fallita su Ethereum. Non è stato addebitato nulla.",
+  "La transazione di pagamento è stata annullata, quindi non è stato addebitato nulla.",
+  "Il pagamento è confermato, ma l'id dell'attività Swarm non è stato letto. Apri Le mie analisi per recuperarlo.",
+];
+const RU = [
+  "Задача Swarm {id} отправлена. Отчёт появится здесь и в разделе «Мои исследования», когда Swarm его доставит.",
+  "Swarm проводит исследование…",
+  "Платёжного контракта ещё нет в Ethereum, поэтому ничего не может быть списано. Ваш выбор сохранён в этом браузере.",
+  "Контракт по платёжному адресу не является опубликованным контрактом IMD PICKS, поэтому оплата закрыта.",
+  "Intake больше не продаёт эту задачу за 0,5 IMD, поэтому оплата закрыта. Ничего не списано.",
+  "Проверяем платёжный контракт…",
+  "Одна транзакция оплачивает {p} IMD: 0,5 IMD покупает задачу Swarm, {b} IMD сжигается, {d} IMD получает каждый кошелёк разработчика. Если любая часть не проходит, вся транзакция отменяется и ничего не списывается.",
+  "Оплата окончательная. Возврата нет, если Swarm отклонит задачу или не доставит отчёт. Тот же выбор нельзя оплатить дважды с этого кошелька.",
+  "Одобрение в Ethereum не прошло. Ничего не списано.",
+  "Платёжная транзакция отменена, поэтому ничего не списано.",
+  "Оплата подтверждена, но идентификатор задачи Swarm не удалось прочитать. Откройте «Мои исследования», чтобы восстановить его.",
+];
+const JA = [
+  "Swarm ジョブ {id} を送信しました。Swarm が届けると、レポートはここと「マイリサーチ」に表示されます。",
+  "Swarm が分析中…",
+  "決済コントラクトはまだ Ethereum 上にないため、請求はできません。選択はこのブラウザに保存されています。",
+  "決済アドレスのコントラクトは公開済みの IMD PICKS 決済ではないため、支払いは停止しています。",
+  "Intake はこのジョブを 0.5 IMD で販売していないため、支払いは停止しています。請求は発生していません。",
+  "決済コントラクトを確認中…",
+  "1 回の取引で {p} IMD を支払います：0.5 IMD で Swarm ジョブを購入し、{b} IMD をバーンし、各開発者ウォレットに {d} IMD を送ります。どれか 1 つでも失敗すると取引全体が取り消され、請求は発生しません。",
+  "支払いは確定的です。Swarm がジョブを拒否した場合や届けなかった場合も返金はありません。同じ選択をこのウォレットから二重に請求することはできません。",
+  "Ethereum での承認に失敗しました。請求は発生していません。",
+  "支払い取引が取り消されたため、請求は発生していません。",
+  "支払いは確定しましたが、Swarm ジョブ ID を読み取れませんでした。「マイリサーチ」を開いて復元してください。",
+];
+const ZH = [
+  "Swarm 任务 {id} 已提交。Swarm 交付后，报告会显示在这里和“我的研究”中。",
+  "Swarm 正在研究…",
+  "支付合约尚未部署到 Ethereum，因此无法扣费。您的选择仍保存在此浏览器中。",
+  "支付地址上的合约不是已发布的 IMD PICKS 支付合约，因此支付已关闭。",
+  "Intake 不再以 0.5 IMD 出售此任务，因此支付已关闭。未扣任何费用。",
+  "正在检查支付合约…",
+  "一笔交易支付 {p} IMD：0.5 IMD 购买 Swarm 任务，{b} IMD 被销毁，每个开发者钱包获得 {d} IMD。任何一步失败，整笔交易都会回滚，不扣任何费用。",
+  "付款不可撤销。如果 Swarm 拒绝任务或未交付，不予退款。同一选择不能从此钱包重复扣费。",
+  "Ethereum 上的授权失败。未扣任何费用。",
+  "支付交易已回滚，因此未扣任何费用。",
+  "付款已确认，但无法读取 Swarm 任务 ID。打开“我的研究”即可找回。",
+];
+const TH = [
+  "ส่งงาน Swarm {id} แล้ว รายงานจะแสดงที่นี่และในงานวิจัยของฉันเมื่อ Swarm ส่งมอบ",
+  "Swarm กำลังวิเคราะห์…",
+  "สัญญาชำระเงินยังไม่อยู่บน Ethereum จึงไม่สามารถเรียกเก็บเงินได้ รายการที่เลือกยังบันทึกไว้ในเบราว์เซอร์นี้",
+  "สัญญาที่อยู่ชำระเงินไม่ใช่สัญญา IMD PICKS ที่เผยแพร่ จึงปิดการชำระเงิน",
+  "Intake ไม่ได้ขายงานนี้ในราคา 0.5 IMD แล้ว จึงปิดการชำระเงิน ไม่มีการเรียกเก็บเงิน",
+  "กำลังตรวจสอบสัญญาชำระเงิน…",
+  "ธุรกรรมเดียวจ่าย {p} IMD: 0.5 IMD ซื้องาน Swarm, เบิร์น {b} IMD และส่ง {d} IMD ให้กระเป๋านักพัฒนาแต่ละใบ หากส่วนใดล้มเหลว ธุรกรรมทั้งหมดจะถูกยกเลิกและไม่มีการเรียกเก็บเงิน",
+  "การชำระเงินเป็นที่สิ้นสุด ไม่มีการคืนเงินหาก Swarm ปฏิเสธงานหรือไม่ส่งมอบ รายการเลือกเดียวกันไม่สามารถเรียกเก็บซ้ำจากกระเป๋านี้ได้",
+  "การอนุมัติบน Ethereum ล้มเหลว ไม่มีการเรียกเก็บเงิน",
+  "ธุรกรรมชำระเงินถูกยกเลิก จึงไม่มีการเรียกเก็บเงิน",
+  "ยืนยันการชำระเงินแล้ว แต่อ่านรหัสงาน Swarm ไม่ได้ เปิดงานวิจัยของฉันเพื่อกู้คืน",
+];
+const PCM = [
+  "Swarm job {id} don submit. Report go show here and for My Research when Swarm deliver am.",
+  "Swarm dey research…",
+  "Checkout contract never dey Ethereum yet, so nobody fit charge you. Your selection still dey saved for this browser.",
+  "The contract for the checkout address no be the published IMD PICKS checkout, so payment don close.",
+  "Intake no dey sell this job for 0.5 IMD again, so payment don close. Nobody charge you.",
+  "We dey check the checkout contract…",
+  "One transaction go pay {p} IMD: 0.5 IMD buy the Swarm job, {b} IMD go burn and {d} IMD go each developer wallet. If any part fail, the whole transaction go revert and nobody go charge you.",
+  "Payment na final. No refund if Swarm refuse the job or no deliver. Dem no fit charge the same selection two times from this wallet.",
+  "Approval fail for Ethereum. Nobody charge you.",
+  "Payment transaction revert, so nobody charge you.",
+  "Payment don confirm but we no fit read the Swarm job id. Open My Research to recover am.",
+];
+const row = (r: string[]) => Object.fromEntries(V18_KEYS.map((k, i) => [k, r[i]]));
+export const V18: Record<string, Record<string, string>> = { fr: row(FR), es: row(ES), pt: row(PT), it: row(IT), ru: row(RU), ja: row(JA), zh: row(ZH), th: row(TH), pcm: row(PCM) };

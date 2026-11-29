@@ -196,3 +196,20 @@ No new tokens, fonts or sizes. The additions reuse the existing classes and spac
 - No new tokens, sizes, families, weights or breakpoints. The probe again counts 4 sizes in use at 390 (5 with one-offs: 13, 15, 17, 22, 40px) and at 1440 (56px display).
 - Sport chips: "–" for an unavailable league (`web/src/games.tsx:398`), the same `.count num` style as the number.
 - Report viewer: reads `report.json`, then `report.md`, then attachments, up to 32 files. Missing required files are listed. The primary text is `report.md` (`web/src/swarm.ts:245`).
+
+
+## V14 checkout components (web/src/atomic.tsx)
+
+Built only from the existing tokens and classes below. No new colours, sizes or families.
+
+- **AtomicCheckout** (`.sheet.wide` dialog): a heading with price and count, then status notes (`.note` / `.note.err`), the
+  selected events (`.sel-list`, scrolls inside at 12rem), `.facts` (analysis price, IMD balance) and the compact
+  `TierTable`. Then one full-width primary `.btn.primary.block`: connect → switch to Ethereum → allow exactly the price →
+  pay. It is disabled until the contract verifies, the Intake price fits, the balance suffices and the age box is ticked.
+  Two `.fine` sentences state the split and that payment is final.
+- **JobProgress**: a `role="status"` stack. The job id, the Swarm state (researching / delivered / refused / ended), **Open the
+  report** (`.btn.primary`) once the Intake's `Completed` log shows status 0, and a My Research link.
+- **ActivationCard** (#/admin, operator-gated): a `.card` with `.facts` (address, status, expected runtime hash) and one
+  primary **Deploy the checkout contract** button, shown only while no code exists at the address.
+- **Responsive behaviour:** the sheet is full width on phones and centred at desktop widths (existing `.sheet` rules). The
+  buttons are block-level on phones. Measured: no horizontal overflow at 320, 390 and 1440 (design probe 16/16).

@@ -1,0 +1,20 @@
+390 #/ scrollWidth 390 ok h1: Beyond the Odds.
+390 #/sports scrollWidth 390 ok h1: Sports
+390 #/picks scrollWidth 390 ok h1: My Picks
+390 #/mine scrollWidth 390 ok h1: My Research
+390 #/record scrollWidth 390 ok h1: Track Record
+390 #/swap scrollWidth 390 ok h1: Swap
+390 #/how scrollWidth 390 ok h1: How It Works
+390 #/admin scrollWidth 390 ok h1: Restricted
+390 admin text has checkout card: false | status: n/a
+390 page errors: none
+1440 #/ scrollWidth 1440 ok h1: Beyond the Odds.
+1440 #/sports scrollWidth 1440 ok h1: Sports
+1440 #/picks scrollWidth 1440 ok h1: My Picks
+1440 #/mine scrollWidth 1440 ok h1: My Research
+1440 #/record scrollWidth 1440 ok h1: Track Record
+1440 #/swap scrollWidth 1440 ok h1: Swap
+1440 #/how scrollWidth 1440 ok h1: How It Works
+1440 #/admin scrollWidth 1440 ok h1: Restricted
+1440 admin text has checkout card: false | status: n/a
+1440 page errors: none

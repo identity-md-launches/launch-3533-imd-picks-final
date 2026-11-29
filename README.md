@@ -1,3 +1,48 @@
+# IMD PICKS: V14 atomic checkout (current round)
+
+Customers connect MetaMask or Rabby, select 1–14 events and pay in **one transaction** through
+`ImdPicksCheckout` (`contracts/src/ImdPicksCheckout.sol`). That transaction buys the genuine Swarm job through the IdentityMD
+Intake (`job.open@job-1`, 0.5 IMD) and pays the burn and both developer rewards. If any step fails, nothing is charged.
+No verifier key, Worker, VPS or manual settlement is involved. The full report, Intake verification, deployment steps,
+refund limitations and remaining activation requirements are in **[docs/V14_CHECKOUT.md](docs/V14_CHECKOUT.md)**.
+
+**Activation:** one transaction (gas only) deploys the contract at the fixed address
+`0x7Ab255626b971f65CFFa1778400653B48140AeF1`. Use `#/admin` → "Deploy the checkout contract", or
+`bash contracts/checkout.sh calldata`. The committed site opens checkout by itself once the code at that address
+matches the committed build. Until then it says that nothing can be charged.
+
+## Install, preview, rebuild
+
+```bash
+cd web
+npm ci                      # installs from package-lock.json
+npm run dev                 # local dev server
+npm run build               # tsc --noEmit + vite build → ../dist (relative ./assets URLs, base "./")
+npm run preview             # serves the built dist/
+```
+
+The static export is `dist/` at the repository root. It is committed and served as is by Cloudflare Pages
+(`launch-3500-imd-picks-complete`) and IPFS. Contracts: `bash contracts/checkout.sh` (add `FORK_URL=<mainnet rpc>` to
+include the fork tests). It rebuilds the ABI, `contracts/checkout.deployment.json` and `web/src/engine/checkout-artifact.ts`.
+
+## V14 checks run (2026-11-29)
+
+| Check | Command | Result |
+|---|---|---|
+| Production build | `cd web && npm run build` | ok; `tsc --noEmit` clean; only the existing >500 kB chunk warning |
+| Typecheck Worker / server | `npx tsc --noEmit -p worker`, `-p server` | clean |
+| Translations | `node scripts/i18n-check.mjs` | PASS, 651 strings in 9 non-English languages |
+| Web unit tests | `node --test worker/test/*.test.mjs tests/*.test.mjs server/indexer.test.mjs` | 107 passed, 0 failed, 1 skipped (the anvil end-to-end test, which needs `ANVIL_URL`) |
+| SDK end to end, **simulated** on an anvil Mainnet fork | `ANVIL_URL=http://127.0.0.1:8545 node --test tests/checkout.test.mjs` | 7/7 pass (`docs/validation/web-checkout-v14.txt`) |
+| Contract tests incl. Mainnet fork | `FORK_URL=… bash contracts/checkout.sh` | 17/17 pass (`docs/validation/contracts-checkout-v14.txt`) |
+| Design probe | `node .imd/reads/skills/design-critic/scripts/taste.mjs --out test/scratch/taste` | 16/16 at 320, 390 and 1440 |
+| Browser walk of `dist/` | Playwright, 8 routes at 390 and 1440 | no horizontal overflow, no page errors (`docs/validation/browser-walk-v14.txt`) |
+| Live Mainnet purchase | — | **not performed**: the contract is not deployed yet |
+
+Earlier rounds follow.
+
+---
+
 # IMD PICKS · Beyond the Odds
 
 You select the games. The Swarm does the thinking. Pick 1 to 14 upcoming UFC, NHL, NFL, NBA, MLB, tennis and football events. For **1 IMD (1–4 events), 1.5 IMD (5–9) or 2 IMD (10–14), plus Ethereum gas**, the IMD Swarm forms its own probabilities and tests them against the bookmaker's. Every analysis and result stays public on Ethereum.

@@ -1,0 +1,15 @@
+✔ compiled address is the CREATE2 address of the committed init code (7.732719ms)
+✔ contract source copies are identical (0.525604ms)
+✔ only the exact committed runtime opens payment (0.301105ms)
+✔ mandatory pricing and split for every event count (0.561628ms)
+✔ order ids are stable per selection and distinct across selections (0.377591ms)
+✔ Purchased is read only from the checkout contract (2.95919ms)
+✔ SIMULATED end to end on a Mainnet fork: deploy, pay, real Intake job, delivery, recovery, no double charge (22317.743516ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26911.981488
